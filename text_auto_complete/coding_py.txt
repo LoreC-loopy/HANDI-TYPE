@@ -1,0 +1,357 @@
+import os
+import sys
+import json
+import re
+import time
+import random
+import math
+from pathlib import Path
+from collections import defaultdict
+import numpy as np
+import pandas as pd
+import tkinter as tk
+
+class Skill:
+    def __init__(self, name, level=1):
+        self.name = name
+        self.level = level
+
+    def __str__(self):
+        return f"{self.name} ({self.level})"
+
+    @staticmethod
+    def create(name):
+        return Skill(name)
+
+def run():
+    print("hello world")
+
+def main():
+    data = []
+    for i in range(10):
+        data.append(i)
+    while True:
+        break
+    if len(data) > 0 and data[0] == 0:
+        return True
+    elif not data:
+        pass
+    else:
+        raise ValueError("empty")
+    for index, item in enumerate(data):
+        print(index, item)
+    assert isinstance(data, list)
+
+try:
+    with open("file.txt", "r") as f:
+        lines = f.read().splitlines()
+except FileNotFoundError as e:
+    print(e)
+finally:
+    pass
+
+result = [x * 2 for x in range(10) if x % 2 == 0]
+lookup = {key: value for key, value in zip(keys, values)}
+names = sorted(names, key=lambda n: n.lower(), reverse=True)
+def gen():
+    yield 1
+if __name__ == "__main__":
+    main()
+
+# ---- classes, inheritance, properties ----
+class Animal:
+    def __init__(self, species, habitat, size):
+        self.species = species
+        self.habitat = habitat
+        self.size = size
+
+    def speak(self):
+        return f"{self.species} makes a sound"
+
+    def __repr__(self):
+        return f"Animal({self.species!r}, {self.habitat!r}, {self.size!r})"
+
+class Dog(Animal):
+    def __init__(self, name, age, color):
+        super().__init__("dog", "home", "medium")
+        self.name = name
+        self.age = age
+        self.color = color
+
+    def speak(self):
+        return "woof"
+
+    @property
+    def is_puppy(self):
+        return self.age < 1
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(data["name"], data["age"], data["color"])
+
+class Person:
+    def __init__(self, first_name, last_name, email, address):
+        self.first_name = first_name
+        self.last_name = last_name
+        self.email = email
+        self.address = address
+
+    def full_name(self):
+        return self.first_name + " " + self.last_name
+
+class Car:
+    def __init__(self, brand, model, year, price, speed=0):
+        self.brand = brand
+        self.model = model
+        self.year = year
+        self.price = price
+        self.speed = speed
+
+    def accelerate(self, amount):
+        self.speed += amount
+
+from dataclasses import dataclass, field
+from abc import ABC, abstractmethod
+from typing import List, Dict, Optional
+
+@dataclass
+class Item:
+    title: str
+    quantity: int = 0
+    tags: List[str] = field(default_factory=list)
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        return self.items.pop()
+
+    def is_empty(self):
+        return len(self.items) == 0
+
+# ---- functions, arguments, decorators, generators ----
+def add(a, b):
+    return a + b
+
+def greet(name: str, greeting: str = "hello") -> str:
+    return f"{greeting}, {name}!"
+
+def total(*args, **kwargs):
+    return sum(args) + sum(kwargs.values())
+
+def fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+def timer(func):
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(time.time() - start)
+        return result
+    return wrapper
+
+square = lambda x: x ** 2
+evens = list(filter(lambda n: n % 2 == 0, numbers))
+doubled = list(map(lambda n: n * 2, numbers))
+
+# ---- strings, lists, dicts, sets ----
+text = "Hello, World"
+text.lower()
+text.upper()
+text.strip()
+text.split(",")
+text.replace("World", "Python")
+text.startswith("Hello")
+text.endswith("World")
+text.find("o")
+text.format()
+", ".join(words)
+numbers = [3, 1, 2]
+numbers.append(4)
+numbers.extend([5, 6])
+numbers.insert(0, 9)
+numbers.remove(3)
+numbers.sort()
+numbers.reverse()
+numbers.index(2)
+numbers.count(1)
+numbers.copy()
+numbers.clear()
+person = {"name": "Alex", "age": 20}
+person.keys()
+person.values()
+person.items()
+person.get("name", "unknown")
+person.update({"age": 21})
+person.pop("age")
+unique = set(numbers)
+unique.add(1)
+unique.union(other)
+for key, value in person.items():
+    print(key, value)
+for index, item in enumerate(numbers):
+    print(index, item)
+for a, b in zip(first, second):
+    print(a, b)
+for i in range(len(numbers)):
+    print(numbers[i])
+while count < 10:
+    count += 1
+    if count == 5:
+        continue
+    if count == 8:
+        break
+squares = [n * n for n in range(10)]
+matrix = [[0 for _ in range(3)] for _ in range(3)]
+min(numbers)
+max(numbers)
+abs(-1)
+round(3.14159, 2)
+len(numbers)
+sorted(numbers, reverse=True)
+str(1)
+int("1")
+float("1.5")
+list(range(5))
+type(text)
+isinstance(text, str)
+input("name: ")
+
+# ---- files, json, csv, os, pathlib, datetime ----
+with open("data.txt", "w") as file:
+    file.write("hello")
+with open("data.txt", "r") as file:
+    content = file.read()
+    lines = file.readlines()
+with open("data.json", "r") as file:
+    data = json.load(file)
+with open("data.json", "w") as file:
+    json.dump(data, file, indent=4)
+json.dumps(data)
+json.loads(text)
+import csv
+import datetime
+import logging
+import argparse
+import subprocess
+import threading
+import socket
+import serial
+with open("data.csv", newline="") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
+os.path.join("folder", "file.txt")
+os.path.exists("file.txt")
+os.listdir(".")
+os.getcwd()
+os.makedirs("folder", exist_ok=True)
+path = Path("folder") / "file.txt"
+path.exists()
+path.read_text()
+path.write_text("hello")
+path.parent
+path.stem
+path.suffix
+now = datetime.datetime.now()
+now.strftime("%Y-%m-%d")
+time.sleep(1)
+random.randint(1, 10)
+random.choice(options)
+random.shuffle(numbers)
+math.sqrt(16)
+math.pi
+math.floor(2.5)
+sys.exit(0)
+sys.argv
+re.findall(r"\d+", text)
+re.sub(r"\s+", " ", text)
+re.match(pattern, text)
+
+# ---- errors, context managers, logging ----
+try:
+    value = int(input("number: "))
+except ValueError:
+    print("not a number")
+except Exception as error:
+    print(f"error: {error}")
+else:
+    print("ok")
+finally:
+    print("done")
+raise RuntimeError("something went wrong")
+logging.basicConfig(level=logging.INFO)
+logging.info("started")
+logging.error("failed")
+
+# ---- sockets, serial, threads, arguments ----
+server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+server.bind(("localhost", 5000))
+server.listen(1)
+connection, address = server.accept()
+message = connection.recv(1024).decode()
+connection.sendall(b"hello")
+connection.close()
+port = serial.Serial("COM3", 9600, timeout=1)
+port.write(b"hello")
+line = port.readline().decode().strip()
+port.close()
+worker = threading.Thread(target=run, daemon=True)
+worker.start()
+worker.join()
+parser = argparse.ArgumentParser(description="tool")
+parser.add_argument("--name", type=str, default="world")
+args = parser.parse_args()
+result = subprocess.run(["ls", "-l"], capture_output=True, text=True)
+print(result.stdout)
+
+# ---- numpy, pandas ----
+array = np.array([1, 2, 3])
+array.shape
+array.reshape(3, 1)
+np.zeros((3, 3))
+np.arange(10)
+np.mean(array)
+np.linspace(0, 1, 5)
+df = pd.read_csv("data.csv")
+df.head()
+df.describe()
+df.dropna()
+df.groupby("column").mean()
+df["column"].unique()
+df.to_csv("out.csv", index=False)
+
+# ---- tkinter, pyray ----
+root = tk.Tk()
+root.title("window")
+root.geometry("400x300")
+label = tk.Label(root, text="hello")
+label.pack()
+button = tk.Button(root, text="click", command=run)
+button.pack(side="left", padx=5, pady=5)
+entry = tk.Entry(root)
+entry.get()
+root.mainloop()
+import pyray as pr
+pr.init_window(800, 450, "window")
+pr.set_target_fps(60)
+while not pr.window_should_close():
+    pr.begin_drawing()
+    pr.clear_background(pr.RAYWHITE)
+    pr.draw_text("hello", 190, 200, 20, pr.LIGHTGRAY)
+    pr.draw_rectangle(10, 10, 100, 50, pr.RED)
+    pr.draw_circle(400, 225, 30, pr.BLUE)
+    pr.end_drawing()
+pr.close_window()

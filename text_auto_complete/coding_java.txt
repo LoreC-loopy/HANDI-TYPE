@@ -1,0 +1,33 @@
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Skill {
+    private String name;
+    private int level;
+
+    public Skill(String name, int level) {
+        this.name = name;
+        this.level = level;
+    }
+
+    public String getName() { return this.name; }
+
+    @Override
+    public String toString() { return name + " (" + level + ")"; }
+
+    public static void main(String[] args) {
+        System.out.println("hello world");
+        List<Integer> numbers = new ArrayList<>();
+        Map<String, Integer> counts = new HashMap<>();
+        Scanner scanner = new Scanner(System.in);
+        for (int i = 0; i < 10; i++) { numbers.add(i); }
+        for (String s : args) { System.out.println(s); }
+        try { throw new Exception("oops"); } catch (Exception e) { e.printStackTrace(); } finally { }
+        if (numbers.isEmpty()) { return; } else { numbers.clear(); }
+    }
+}
+interface Runnable { void run(); }
+abstract class Shape {}

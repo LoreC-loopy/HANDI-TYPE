@@ -1,0 +1,36 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <map>
+#include <algorithm>
+using namespace std;
+
+class Skill {
+public:
+    Skill(const string& name, int level) : name(name), level(level) {}
+    virtual ~Skill() {}
+    string getName() const { return name; }
+private:
+    string name;
+    int level;
+};
+
+struct Point { int x; int y; };
+template <typename T>
+T maxValue(T a, T b) { return a > b ? a : b; }
+
+int main() {
+    std::vector<int> numbers = {1, 2, 3};
+    for (int i = 0; i < numbers.size(); i++) {
+        std::cout << numbers[i] << std::endl;
+    }
+    for (auto& n : numbers) { n *= 2; }
+    std::string text = "hello world";
+    std::map<std::string, int> counts;
+    int* ptr = nullptr;
+    std::sort(numbers.begin(), numbers.end());
+    auto p = std::make_unique<Skill>("run", 1);
+    if (ptr == nullptr) { return 1; }
+    switch (x) { case 1: break; default: break; }
+    return 0;
+}
